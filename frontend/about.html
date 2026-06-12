@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Saga - About & Instructions</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="userinfo-page">
+    <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="dailygoals.html">Daily Goals</a>
+        <a href="rewards.html">Garden</a>
+        <a href="reflection.html">Reflection</a>
+        <a href="userinfo.html">Profile</a>
+    </nav>
+
+    <div class="bunny-guide">
+        <div class="bunny-image">
+            <!-- small bunny svg reused -->
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <ellipse cx="40" cy="50" rx="20" ry="22" fill="#FFE4F5"/>
+                <circle cx="40" cy="35" rx="16" fill="#FFE4F5"/>
+                <circle cx="35" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="45" cy="33" r="2.5" fill="#4B3C9D"/>
+            </svg>
+        </div>
+        <div class="speech-bubble">
+            <p id="bunny-text">No fake ticks, your bunny's watching. 🐰</p>
+        </div>
+    </div>
+
+    <main>
+        <div class="about-container">
+            <h1>About Garden Saga</h1>
+            <p class="subtitle">Your growth is visible. Every small task helps your garden—and yourself—grow.</p>
+
+            <section>
+                <h2>How it works</h2>
+                <ul>
+                    <li>Set daily goals. Each completed task waters your plant and advances growth.</li>
+                    <li>Keep daily streaks to unlock plants, pots, and decorations.</li>
+                    <li>Missed tasks pause growth — plants don't die, they rest. Gentle motivation only.</li>
+                    <li>End-of-day reflections help your plant glow or rest peacefully based on your answers.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>User Information</h2>
+                <p>Next you'll be asked for mandatory info: Name, Age, and Interest(s). These cannot be skipped.</p>
+            </section>
+
+            <div style="margin-top:20px;">
+                <a class="btn btn-primary" href="userinfo.html">Continue to About & Info</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

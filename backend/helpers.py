@@ -1,0 +1,24 @@
+from __future__ import annotations
+
+from datetime import date
+from typing import Optional
+
+
+def calculate_age(birthdate_str: str, today: Optional[date] = None) -> int:
+    if not birthdate_str:
+        return 0
+    today = today or date.today()
+    born = date.fromisoformat(birthdate_str)
+    age = today.year - born.year
+    if (today.month, today.day) < (born.month, born.day):
+        age -= 1
+    return age
+
+
+def validate_birthdate(birthdate_str: str, min_age: int = 13, max_age: int = 120) -> None:
+    born = date.fromisoformat(birthdate_str)
+    if born > date.today():
+        raise ValueError("Birthdate cannot be in the future")
+    age = calculate_age(birthdate_str)
+    if age < min_age or age > max_age:
+        raise ValueError(f"Age must be between {min_age} and {max_age}")

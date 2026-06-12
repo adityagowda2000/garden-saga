@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Saga - Daily Goals</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dailygoals-page">
+    <!-- script.js will be loaded at the end to ensure handlers are available -->
+    <!-- Bunny Guide Component -->
+    <div class="bunny-guide">
+        <div class="bunny-image">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <ellipse cx="40" cy="50" rx="20" ry="22" fill="#FFE4F5"/>
+                <circle cx="40" cy="35" rx="16" fill="#FFE4F5"/>
+                <circle cx="35" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="45" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="40" cy="37" r="2" fill="#FFABAB"/>
+                <ellipse cx="32" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="32" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <ellipse cx="48" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="48" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <path d="M 40 40 Q 38 42 36 41" stroke="#4B3C9D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M 40 40 Q 42 42 44 41" stroke="#4B3C9D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="speech-bubble">
+            <p id="bunny-text">Complete your daily tasks to grow your plants! 🌱</p>
+        </div>
+    </div>
+
+    <header class="game-header">
+        <div class="header-left">
+            <h2>Today's Goals</h2>
+            <div class="streak-counter">
+                <span class="flame">🔥</span>
+                <span id="streak-count">0</span> Day Streak
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="goToRewards()">View Garden</button>
+            <button class="nav-btn" onclick="location.href='home.html'">Home</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="dailygoals-container">
+            <!-- Controls: set number of tasks for today -->
+            <div class="tasks-control">
+                <label for="num-tasks">Number of goals for today:</label>
+                <input type="number" id="num-tasks" min="1" max="20" value="5" />
+                <button class="btn btn-primary" id="set-goals-btn" type="button">Set Goals</button>
+            </div>
+
+            <!-- Plant Display -->
+            <div class="plant-display">
+                <div class="plant-container">
+                    <svg class="plant" id="plant-svg" width="150" height="150" viewBox="0 0 150 150">
+                        <!-- Plant pot -->
+                        <path d="M 50 90 L 45 140 Q 45 145 50 145 L 100 145 Q 105 145 105 140 L 100 90 Z" fill="#D4A574" stroke="#8B6F47" stroke-width="2"/>
+                        
+                        <!-- Plant stages will be shown based on completion -->
+                        <g id="plant-stage">
+                            <!-- Seed stage (hidden by default) -->
+                            <circle cx="75" cy="85" r="4" fill="#8B4513" class="seed-stage" style="display: none;"/>
+                            
+                            <!-- Sprout stage -->
+                            <g class="sprout-stage" style="display: none;">
+                                <line x1="75" y1="85" x2="75" y2="60" stroke="#7CB342" stroke-width="3"/>
+                                <ellipse cx="70" cy="55" rx="4" ry="6" fill="#9CCC65"/>
+                                <ellipse cx="80" cy="55" rx="4" ry="6" fill="#9CCC65"/>
+                            </g>
+                            
+                            <!-- Young plant stage -->
+                            <g class="young-stage" style="display: none;">
+                                <line x1="75" y1="85" x2="75" y2="45" stroke="#7CB342" stroke-width="4"/>
+                                <ellipse cx="60" cy="50" rx="6" ry="10" fill="#9CCC65"/>
+                                <ellipse cx="90" cy="50" rx="6" ry="10" fill="#9CCC65"/>
+                                <ellipse cx="65" cy="65" rx="5" ry="8" fill="#7CB342"/>
+                                <ellipse cx="85" cy="65" rx="5" ry="8" fill="#7CB342"/>
+                            </g>
+                            
+                            <!-- Blooming stage -->
+                            <g class="bloom-stage" style="display: none;">
+                                <line x1="75" y1="85" x2="75" y2="30" stroke="#558B2F" stroke-width="5"/>
+                                <ellipse cx="55" cy="40" rx="8" ry="12" fill="#8BC34A"/>
+                                <ellipse cx="95" cy="40" rx="8" ry="12" fill="#8BC34A"/>
+                                <ellipse cx="60" cy="60" rx="6" ry="10" fill="#7CB342"/>
+                                <ellipse cx="90" cy="60" rx="6" ry="10" fill="#7CB342"/>
+                                <circle cx="75" cy="25" r="6" fill="#FF6B9D"/>
+                                <circle cx="65" cy="30" r="5" fill="#FFB6D9"/>
+                                <circle cx="85" cy="30" r="5" fill="#FFB6D9"/>
+                            </g>
+                            
+                            <!-- Fully grown stage -->
+                            <g class="grown-stage">
+                                <line x1="75" y1="85" x2="75" y2="20" stroke="#33691E" stroke-width="6"/>
+                                <ellipse cx="50" cy="35" rx="10" ry="15" fill="#8BC34A"/>
+                                <ellipse cx="100" cy="35" rx="10" ry="15" fill="#8BC34A"/>
+                                <ellipse cx="55" cy="60" rx="8" ry="12" fill="#7CB342"/>
+                                <ellipse cx="95" cy="60" rx="8" ry="12" fill="#7CB342"/>
+                                <circle cx="75" cy="15" r="8" fill="#FF1493"/>
+                                <circle cx="60" cy="22" r="6" fill="#FFB6D9"/>
+                                <circle cx="90" cy="22" r="6" fill="#FFB6D9"/>
+                                <circle cx="75" cy="8" r="5" fill="#FF69B4"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <p class="plant-status" id="plant-status">Complete tasks to grow your plant! 🌱</p>
+            </div>
+
+            <!-- Tasks Section -->
+            <!-- Tasks Section -->
+            <div class="tasks-section">
+                <div class="tasks-list" id="tasks-list">
+                    <!-- Tasks will be dynamically added here -->
+                </div>
+                <div class="add-task-row">
+                    <input type="text" id="new-task-input" class="add-task-input" placeholder="Enter a custom task..." maxlength="500" />
+                    <button type="button" class="btn btn-secondary" id="add-task-btn">+ Add Custom Task</button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <h3>Daily Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text"><span id="progress-count">0</span>/<span id="progress-total">5</span> tasks completed</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Home button (only for new users after signup) -->
+    <div id="newUserHomeBar" style="display:none;position:fixed;left:0;right:0;bottom:14px;padding:12px;display:flex;justify-content:center;">
+        <button id="goHomeBtn" class="btn btn-primary btn-large">Go to Home</button>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

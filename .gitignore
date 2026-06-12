@@ -1,0 +1,7 @@
+.venv/
+.tools/
+frontend/node_modules/
+__pycache__/
+*.pyc
+garden_saga.db
+.DS_Store

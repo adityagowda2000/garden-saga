@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Garden Saga</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="home-page">
+    <header class="home-header">
+        <div class="header-left">
+            <h1 class="app-logo">🌿 Garden Saga</h1>
+        </div>
+        <div class="header-right">
+            <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+            <button class="icon-btn" id="profileBtn" title="Profile">👤</button>
+        </div>
+    </header>
+
+    <div class="bunny-guide">
+        <div class="bunny-image">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <ellipse cx="40" cy="50" rx="20" ry="22" fill="#FFE4F5"/>
+                <circle cx="40" cy="35" rx="16" fill="#FFE4F5"/>
+                <circle cx="35" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="45" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="40" cy="37" r="2" fill="#FFABAB"/>
+                <ellipse cx="32" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="32" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <ellipse cx="48" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="48" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+            </svg>
+        </div>
+        <div class="speech-bubble">
+            <p id="bunny-text">Welcome back! Ready to grow today? 🌱</p>
+        </div>
+    </div>
+
+    <main class="home-container">
+        <section class="welcome-section card">
+            <h2 id="welcomeName">Welcome back!</h2>
+            <div class="user-quick-info">
+                <div class="info-item">
+                    <span class="info-label">Current Streak</span>
+                    <span class="info-value" id="currentStreak">0 🔥</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Longest Streak</span>
+                    <span class="info-value" id="longestStreak">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Total Tasks Completed</span>
+                    <span class="info-value" id="totalTasks">0</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="daily-goals-section card">
+            <h2>Today's Tasks</h2>
+            <div id="todayTasksList" class="tasks-list"></div>
+            <a href="dailygoals.html" class="btn btn-secondary">View All Tasks →</a>
+        </section>
+
+        <section class="garden-preview-section card">
+            <h2>Your Garden</h2>
+            <div class="plant-preview">
+                <svg id="plantSvgHome" width="160" height="160" viewBox="0 0 160 160" fill="none">
+                    <circle cx="80" cy="120" r="6" fill="#8B7355" class="plant-stage seed-stage"/>
+                    <g class="plant-stage sprout-stage" style="display:none">
+                        <line x1="80" y1="120" x2="80" y2="90" stroke="#6DB84E" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="75" cy="95" r="4" fill="#6DB84E"/>
+                    </g>
+                    <g class="plant-stage bloom-stage" style="display:none">
+                        <line x1="80" y1="120" x2="80" y2="80" stroke="#6DB84E" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="80" cy="70" r="12" fill="#FFB5E8"/>
+                        <circle cx="72" cy="80" r="8" fill="#FFC9DE"/>
+                        <circle cx="88" cy="80" r="8" fill="#FFC9DE"/>
+                    </g>
+                </svg>
+                <div class="plant-info">
+                    <p id="plantStageText">Stage: Seed</p>
+                    <p id="plantProgress">Progress: 0%</p>
+                </div>
+            </div>
+            <a href="dailygoals.html" class="btn btn-secondary">Water & Grow →</a>
+        </section>
+
+        <nav class="home-nav">
+            <a href="dailygoals.html" class="nav-item"><span class="nav-icon">📋</span><span>Daily Goals</span></a>
+            <a href="memory.html" class="nav-item"><span class="nav-icon">📸</span><span>Memory Logs</span></a>
+            <a href="garden-shop.html" class="nav-item"><span class="nav-icon">🛒</span><span>Garden Shop</span></a>
+            <a href="reflection.html" class="nav-item"><span class="nav-icon">✨</span><span>Reflection</span></a>
+        </nav>
+    </main>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="close-btn" id="close-settings-btn" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <button class="btn btn-secondary" id="edit-profile-btn">Edit Profile</button>
+                <button class="btn btn-danger" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Your Profile</h3>
+                <button class="close-btn" id="close-profile-btn" type="button">&times;</button>
+            </div>
+            <div class="modal-body profile-details">
+                <div class="detail-item"><span class="detail-label">Name:</span><span class="detail-value" id="profileName">—</span></div>
+                <div class="detail-item"><span class="detail-label">Birthdate:</span><span class="detail-value" id="profileBirthdate">—</span></div>
+                <div class="detail-item"><span class="detail-label">Age:</span><span class="detail-value" id="profileAge">—</span></div>
+                <div class="detail-item"><span class="detail-label">Interests:</span><span class="detail-value" id="profileInterests">—</span></div>
+                <div class="detail-item"><span class="detail-label">Daily Goal Time:</span><span class="detail-value" id="profileGoalTime">—</span></div>
+                <div class="detail-item"><span class="detail-label">Goals:</span><span class="detail-value" id="profileGoals">—</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Saga - End of Day Reflection</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="reflection-page">
+    <!-- Bunny Guide Component -->
+    <div class="bunny-guide">
+        <div class="bunny-image">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <ellipse cx="40" cy="50" rx="20" ry="22" fill="#FFE4F5"/>
+                <circle cx="40" cy="35" rx="16" fill="#FFE4F5"/>
+                <circle cx="35" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="45" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="40" cy="37" r="2" fill="#FFABAB"/>
+                <ellipse cx="32" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="32" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <ellipse cx="48" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="48" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <path d="M 40 40 Q 38 42 36 41" stroke="#4B3C9D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M 40 40 Q 42 42 44 41" stroke="#4B3C9D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="speech-bubble">
+            <p id="bunny-text">Reflect on your day and grow stronger! 🌟</p>
+        </div>
+    </div>
+
+    <header class="game-header">
+        <div class="header-left">
+            <h2>End of Day Reflection</h2>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="goToDaily()">Back to Goals</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="reflection-container">
+            <!-- Day Summary -->
+            <div class="day-summary">
+                <h3>Today's Summary</h3>
+                <div class="summary-stats">
+                    <div class="summary-stat">
+                        <span class="stat-icon">✅</span>
+                        <div>
+                            <p class="stat-label">Tasks Completed</p>
+                            <p class="stat-number" id="reflection-tasks">0</p>
+                        </div>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-icon">🌱</span>
+                        <div>
+                            <p class="stat-label">Plant Growth</p>
+                            <p class="stat-number" id="reflection-growth">0%</p>
+                        </div>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="stat-icon">⏰</span>
+                        <div>
+                            <p class="stat-label">Time Invested</p>
+                            <p class="stat-number" id="reflection-time">0 min</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plant Status -->
+            <div class="plant-status-box">
+                <h3>Your Plant Today</h3>
+                <div class="plant-status-visual" id="plant-status-visual">
+                    <div class="status-icon">🌱</div>
+                    <p class="status-text">Growing beautifully!</p>
+                </div>
+            </div>
+
+            <!-- Reflection Prompts -->
+            <div class="reflection-section">
+                <h3>Reflect on Your Day</h3>
+                <form class="reflection-form">
+                    <div class="form-group">
+                        <label>What went well today?</label>
+                        <textarea id="reflection-positive" placeholder="Share your wins and positive moments..." rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>What was challenging?</label>
+                        <textarea id="reflection-challenge" placeholder="What could you improve tomorrow?" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>How are you feeling?</label>
+                        <div class="mood-selector">
+                            <label class="mood-option">
+                                <input type="radio" name="mood" value="excited" onchange="updateMoodFeedback('excited')">
+                                <span class="mood-emoji">😄</span>
+                                <span class="mood-text">Excited</span>
+                            </label>
+                            <label class="mood-option">
+                                <input type="radio" name="mood" value="peaceful" onchange="updateMoodFeedback('peaceful')">
+                                <span class="mood-emoji">😌</span>
+                                <span class="mood-text">Peaceful</span>
+                            </label>
+                            <label class="mood-option">
+                                <input type="radio" name="mood" value="proud" onchange="updateMoodFeedback('proud')">
+                                <span class="mood-emoji">😊</span>
+                                <span class="mood-text">Proud</span>
+                            </label>
+                            <label class="mood-option">
+                                <input type="radio" name="mood" value="tired" onchange="updateMoodFeedback('tired')">
+                                <span class="mood-emoji">😴</span>
+                                <span class="mood-text">Tired</span>
+                            </label>
+                            <label class="mood-option">
+                                <input type="radio" name="mood" value="stressed" onchange="updateMoodFeedback('stressed')">
+                                <span class="mood-emoji">😰</span>
+                                <span class="mood-text">Stressed</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tomorrow's focus</label>
+                        <input type="text" id="reflection-tomorrow" placeholder="What's your priority for tomorrow?">
+                    </div>
+
+                    <div class="reflection-actions">
+                        <button type="button" class="btn btn-primary" id="save-reflection-btn">Save Reflection</button>
+                        <button type="button" class="btn btn-secondary" id="skip-reflection-btn">Skip for Now</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Motivational Message -->
+            <div class="motivation-box">
+                <p id="motivation-text">You're doing amazing! Every small step counts towards your growth. 🌟</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

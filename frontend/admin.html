@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Garden Saga - Admin</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="admin-page">
+  <main class="admin-container">
+    <h1>Admin — User Data</h1>
+
+    <div id="loginBox" class="card">
+      <label>Admin Password</label>
+      <input id="adminPwd" type="password" placeholder="Enter admin password" />
+      <div style="margin-top:12px;display:flex;gap:8px;">
+        <button id="adminLogin" class="btn btn-primary">Login</button>
+        <button id="setDefault" class="btn">Show default hint</button>
+      </div>
+      <p style="margin-top:8px;color:#666;font-size:13px">(Default password for demo: <strong>gardenAdmin123</strong>)</p>
+    </div>
+
+    <div id="adminPanel" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2>Registered Users</h2>
+        <div style="display:flex;gap:8px;">
+          <button id="refreshUsers" class="btn">Refresh</button>
+          <button id="logoutAdmin" class="btn">Logout</button>
+        </div>
+      </div>
+      <div id="usersList" class="card"></div>
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    let adminPassword = '';
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    async function renderUsersTable() {
+      const users = await API.adminListUsers(adminPassword);
+      const container = document.getElementById('usersList');
+      container.innerHTML = '';
+      if (!users.length) {
+        container.innerHTML = '<p>No registered users.</p>';
+        return;
+      }
+      for (const user of users) {
+        const data = await API.adminGetUser(user.username, adminPassword);
+        const card = document.createElement('div');
+        card.className = 'admin-user-card';
+        const dataStr = JSON.stringify(data || {}, null, 2);
+        const preview = dataStr === '{}' ? '<em>No data yet</em>' : escapeHtml(dataStr).slice(0, 300);
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>${escapeHtml(user.username)}</strong> — ${escapeHtml(user.email)}</div>
+            <button class="btn" data-user="${escapeHtml(user.username)}">View</button>
+          </div>
+          <div class="admin-data-preview">${preview}</div>
+        `;
+        card.querySelector('button').addEventListener('click', () => alert(dataStr));
+        container.appendChild(card);
+      }
+    }
+
+    document.getElementById('adminLogin').addEventListener('click', async () => {
+      adminPassword = document.getElementById('adminPwd').value;
+      try {
+        await API.adminLogin(adminPassword);
+        document.getElementById('loginBox').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'block';
+        await renderUsersTable();
+      } catch {
+        alert('Invalid password');
+      }
+    });
+
+    document.getElementById('setDefault').addEventListener('click', () => alert('Default demo password: gardenAdmin123'));
+    document.getElementById('refreshUsers').addEventListener('click', () => renderUsersTable().catch(err => alert(err.message)));
+    document.getElementById('logoutAdmin').addEventListener('click', () => {
+      adminPassword = '';
+      document.getElementById('adminPanel').style.display = 'none';
+      document.getElementById('loginBox').style.display = 'block';
+      document.getElementById('adminPwd').value = '';
+    });
+  </script>
+</body>
+</html>

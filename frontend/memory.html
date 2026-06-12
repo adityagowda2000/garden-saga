@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Logs - Garden Saga</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="memory-page">
+    <!-- Bunny Guide -->
+    <div class="bunny-guide">
+        <div class="bunny-image">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <ellipse cx="40" cy="50" rx="20" ry="22" fill="#FFE4F5"/>
+                <circle cx="40" cy="35" rx="16" fill="#FFE4F5"/>
+                <circle cx="35" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="45" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="40" cy="37" r="2" fill="#FFABAB"/>
+                <ellipse cx="32" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="32" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <ellipse cx="48" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="48" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+            </svg>
+        </div>
+        <div class="speech-bubble">
+            <p id="bunny-text">Your memory garden 📸 — capture your moments!</p>
+        </div>
+    </div>
+
+    <main class="memory-container">
+        <div class="memory-header">
+            <h1>Memory Logs</h1>
+            <p class="subtitle">Upload photos from your hobbies and activities. Create visual memories of your growth!</p>
+        </div>
+
+        <!-- Upload Section -->
+        <section class="upload-section card">
+            <h2>Upload a Memory</h2>
+            <div class="upload-form">
+                <div class="form-group">
+                    <label>Memory Title</label>
+                    <input type="text" id="memoryTitle" placeholder="e.g., My morning jog, Cooking experiment, Art project">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="memoryCategory">
+                        <option value="">Select a category</option>
+                        <option value="health">Health & Wellness</option>
+                        <option value="learning">Learning & Growth</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="mindfulness">Mindfulness</option>
+                        <option value="creativity">Creativity</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="memoryDescription" placeholder="Tell us about this moment..." rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload Photo</label>
+                    <div class="file-upload">
+                        <input type="file" id="memoryPhoto" accept="image/*">
+                        <p>Click to upload or drag & drop</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveMemory()">Save Memory</button>
+            </div>
+        </section>
+
+        <!-- Memory Gallery -->
+        <section class="memory-gallery-section card">
+            <h2>Your Memories</h2>
+            <div id="memoryGallery" class="memory-gallery">
+                <!-- Memories loaded by JS -->
+            </div>
+        </section>
+
+        <div class="back-nav">
+            <a href="home.html" class="btn btn-secondary">← Back to Home</a>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadMemories();
+        });
+
+        function saveMemory() {
+            const title = document.getElementById('memoryTitle').value;
+            const category = document.getElementById('memoryCategory').value;
+            const description = document.getElementById('memoryDescription').value;
+            const photoInput = document.getElementById('memoryPhoto');
+
+            if (!title || !category || !photoInput.files.length) {
+                alert('Please fill all fields and upload a photo.');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const memory = {
+                    id: Date.now(),
+                    title: title,
+                    category: category,
+                    description: description,
+                    photo: e.target.result, // Base64
+                    date: new Date().toLocaleDateString()
+                };
+
+                let memories = JSON.parse(localStorage.getItem('gardenMemories') || '[]');
+                memories.unshift(memory);
+                localStorage.setItem('gardenMemories', JSON.stringify(memories));
+
+                // Clear form
+                document.getElementById('memoryTitle').value = '';
+                document.getElementById('memoryCategory').value = '';
+                document.getElementById('memoryDescription').value = '';
+                document.getElementById('memoryPhoto').value = '';
+
+                // Refresh gallery
+                loadMemories();
+                document.getElementById('bunny-text').innerText = 'Memory saved! Beautiful! 📸';
+            };
+            reader.readAsDataURL(photoInput.files[0]);
+        }
+
+        function loadMemories() {
+            const memories = JSON.parse(localStorage.getItem('gardenMemories') || '[]');
+            const gallery = document.getElementById('memoryGallery');
+            gallery.innerHTML = '';
+
+            if (memories.length === 0) {
+                gallery.innerHTML = '<p style="text-align:center;color:#999;">No memories yet. Upload your first memory!</p>';
+                return;
+            }
+
+            memories.forEach(memory => {
+                const memCard = document.createElement('div');
+                memCard.className = 'memory-card';
+                memCard.innerHTML = `
+                    <div class="memory-image">
+                        <img src="${memory.photo}" alt="${memory.title}">
+                    </div>
+                    <div class="memory-info">
+                        <h3>${memory.title}</h3>
+                        <p class="memory-category">${memory.category}</p>
+                        <p class="memory-description">${memory.description}</p>
+                        <p class="memory-date">📅 ${memory.date}</p>
+                        <button class="btn btn-danger btn-small" onclick="deleteMemory(${memory.id})">Delete</button>
+                    </div>
+                `;
+                gallery.appendChild(memCard);
+            });
+        }
+
+        function deleteMemory(id) {
+            if (!confirm('Delete this memory?')) return;
+            let memories = JSON.parse(localStorage.getItem('gardenMemories') || '[]');
+            memories = memories.filter(m => m.id !== id);
+            localStorage.setItem('gardenMemories', JSON.stringify(memories));
+            loadMemories();
+        }
+    </script>
+</body>
+</html>

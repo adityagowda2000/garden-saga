@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Shop - Garden Saga</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="shop-page">
+    <!-- Bunny Guide -->
+    <div class="bunny-guide">
+        <div class="bunny-image">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <ellipse cx="40" cy="50" rx="20" ry="22" fill="#FFE4F5"/>
+                <circle cx="40" cy="35" rx="16" fill="#FFE4F5"/>
+                <circle cx="35" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="45" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="40" cy="37" r="2" fill="#FFABAB"/>
+                <ellipse cx="32" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="32" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <ellipse cx="48" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="48" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+            </svg>
+        </div>
+        <div class="speech-bubble">
+            <p id="bunny-text">Unlock garden treasures with your streaks! 🎁</p>
+        </div>
+    </div>
+
+    <main class="shop-container">
+        <div class="shop-header">
+            <h1>Garden Shop</h1>
+            <p class="subtitle">Unlock exclusive items as you build your streaks</p>
+            <div class="shop-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Current Streak</span>
+                    <span class="stat-value" id="streakCount">0 🔥</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Items Grid -->
+        <section class="shop-items">
+            <!-- Basic Plant -->
+            <div class="shop-item card locked">
+                <div class="item-header">
+                    <h3>Sunflower</h3>
+                    <span class="item-badge">FREE</span>
+                </div>
+                <div class="item-image">🌻</div>
+                <p class="item-description">Your first plant! The classic sunflower.</p>
+                <button class="btn btn-primary btn-unlocked" onclick="selectPlant('sunflower')">Selected</button>
+            </div>
+
+            <!-- Streak 5 -->
+            <div class="shop-item card unlock-item" data-streak="5">
+                <div class="item-header">
+                    <h3>Rose</h3>
+                    <span class="item-badge unlock-badge">5 🔥</span>
+                </div>
+                <div class="item-image">🌹</div>
+                <p class="item-description">Elegant and timeless. Unlock at 5-day streak!</p>
+                <button class="btn btn-secondary" onclick="checkUnlock(5, 'rose')">Unlock at 5 Days</button>
+            </div>
+
+            <!-- Streak 10 -->
+            <div class="shop-item card unlock-item" data-streak="10">
+                <div class="item-header">
+                    <h3>Tulip Garden</h3>
+                    <span class="item-badge unlock-badge">10 🔥</span>
+                </div>
+                <div class="item-image">🌷</div>
+                <p class="item-description">Beautiful colors! Unlock at 10-day streak!</p>
+                <button class="btn btn-secondary" onclick="checkUnlock(10, 'tulip')">Unlock at 10 Days</button>
+            </div>
+
+            <!-- Streak 15 -->
+            <div class="shop-item card unlock-item" data-streak="15">
+                <div class="item-header">
+                    <h3>Wildflower Mix</h3>
+                    <span class="item-badge unlock-badge">15 🔥</span>
+                </div>
+                <div class="item-image">🌼</div>
+                <p class="item-description">Diverse and vibrant. Unlock at 15-day streak!</p>
+                <button class="btn btn-secondary" onclick="checkUnlock(15, 'wildflower')">Unlock at 15 Days</button>
+            </div>
+
+            <!-- Streak 21 -->
+            <div class="shop-item card unlock-item" data-streak="21">
+                <div class="item-header">
+                    <h3>Orchid Paradise</h3>
+                    <span class="item-badge unlock-badge">21 🔥</span>
+                </div>
+                <div class="item-image">🪴</div>
+                <p class="item-description">Rare and exotic! Unlock at 21-day streak!</p>
+                <button class="btn btn-secondary" onclick="checkUnlock(21, 'orchid')">Unlock at 21 Days</button>
+            </div>
+
+            <!-- Streak 30 -->
+            <div class="shop-item card unlock-item" data-streak="30">
+                <div class="item-header">
+                    <h3>Dream Garden</h3>
+                    <span class="item-badge unlock-badge">30 🔥</span>
+                </div>
+                <div class="item-image">🌸</div>
+                <p class="item-description">Your ultimate garden! Unlock at 30-day streak!</p>
+                <button class="btn btn-secondary" onclick="checkUnlock(30, 'dream')">Unlock at 30 Days</button>
+            </div>
+
+            <!-- Decorations -->
+            <div class="shop-item card unlock-item" data-streak="7">
+                <div class="item-header">
+                    <h3>Watering Can</h3>
+                    <span class="item-badge unlock-badge">7 🔥</span>
+                </div>
+                <div class="item-image">💧</div>
+                <p class="item-description">A special tool for your garden care!</p>
+                <button class="btn btn-secondary" onclick="checkUnlock(7, 'watering')">Unlock at 7 Days</button>
+            </div>
+
+            <!-- Streak 20 -->
+            <div class="shop-item card unlock-item" data-streak="20">
+                <div class="item-header">
+                    <h3>Garden Bench</h3>
+                    <span class="item-badge unlock-badge">20 🔥</span>
+                </div>
+                <div class="item-image">🪑</div>
+                <p class="item-description">A cozy spot to relax in your garden!</p>
+                <button class="btn btn-secondary" onclick="checkUnlock(20, 'bench')">Unlock at 20 Days</button>
+            </div>
+
+            <!-- Rare Item -->
+            <div class="shop-item card unlock-item rare" data-streak="50">
+                <div class="item-header">
+                    <h3>🌠 Cosmic Garden</h3>
+                    <span class="item-badge unlock-badge rare">50 🔥</span>
+                </div>
+                <div class="item-image">✨</div>
+                <p class="item-description">The rarest treasure! Unlock at 50-day streak!</p>
+                <button class="btn btn-secondary" onclick="checkUnlock(50, 'cosmic')">Unlock at 50 Days</button>
+            </div>
+        </section>
+
+        <!-- Unlocked Items Display -->
+        <section class="unlocked-items card">
+            <h2>Your Unlocked Items</h2>
+            <div id="unlockedList" class="unlocked-list">
+                <!-- Loaded by JS -->
+            </div>
+        </section>
+
+        <div class="back-nav">
+            <a href="home.html" class="btn btn-secondary">← Back to Home</a>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkAuth();
+            const gameState = await API.getGameState();
+            const streak = gameState.streak || 0;
+            
+            document.getElementById('streakCount').innerText = `${streak} 🔥`;
+
+            // Update unlock buttons based on current streak
+            document.querySelectorAll('.unlock-item').forEach(item => {
+                const requiredStreak = parseInt(item.dataset.streak);
+                const btn = item.querySelector('button');
+                
+                if (streak >= requiredStreak) {
+                    item.classList.remove('locked');
+                    item.classList.add('unlocked');
+                    btn.classList.remove('btn-secondary');
+                    btn.classList.add('btn-primary');
+                    btn.innerText = '✓ Unlocked!';
+                    btn.disabled = true;
+                }
+            });
+
+            loadUnlockedItems();
+        });
+
+        async function checkUnlock(requiredStreak, itemId) {
+            const gameState = await API.getGameState();
+            const streak = gameState.streak || 0;
+
+            if (streak >= requiredStreak) {
+                alert(`🎉 You've unlocked this item!`);
+                addUnlockedItem(itemId);
+            } else {
+                const daysNeeded = requiredStreak - streak;
+                alert(`Almost there! You need ${daysNeeded} more days of streak to unlock this. Keep going! 🔥`);
+            }
+        }
+
+        function addUnlockedItem(itemId) {
+            let unlocked = JSON.parse(localStorage.getItem('gardenShopUnlocked') || '[]');
+            if (!unlocked.includes(itemId)) {
+                unlocked.push(itemId);
+                localStorage.setItem('gardenShopUnlocked', JSON.stringify(unlocked));
+                loadUnlockedItems();
+                document.getElementById('bunny-text').innerText = 'You unlocked something! Congrats! 🎁';
+            }
+        }
+
+        function selectPlant(plantId) {
+            alert('Plant selected: ' + plantId);
+        }
+
+        function loadUnlockedItems() {
+            const unlocked = JSON.parse(localStorage.getItem('gardenShopUnlocked') || '[]');
+            const list = document.getElementById('unlockedList');
+            
+            if (unlocked.length === 0) {
+                list.innerHTML = '<p style="color: #999;">Build your streak to unlock items!</p>';
+            } else {
+                list.innerHTML = '<p>🎁 ' + unlocked.join(', ') + '</p>';
+            }
+        }
+    </script>
+</body>
+</html>

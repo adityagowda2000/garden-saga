@@ -1,0 +1,84 @@
+# 🌸 Garden Saga
+
+A habit-building web app where users grow a virtual garden by completing daily tasks, tracking streaks, and reflecting on their progress.
+
+## Project Structure
+
+```
+GARDEN SAGA/
+├── install.sh            # Install Python venv, Node 20.18.1, npm packages
+├── start.sh              # Start frontend + backend (uses install.sh output)
+├── .nvmrc                # Pinned Node version (20.18.1)
+├── scripts/env.sh        # Shared venv + Node activation
+├── requirements.txt      # Python backend dependencies
+├── backend/              # FastAPI + SQLite API
+│   ├── main.py
+│   ├── models.py
+│   ├── database.py
+│   └── routers/
+└── frontend/             # Vanilla JS static site
+    ├── package.json
+    ├── css/styles.css
+    ├── js/               # API client + game logic
+    └── *.html            # App pages
+```
+
+## Quick Start
+
+```bash
+./install.sh   # once: Python venv, Node 20.18.1, npm packages
+./start.sh     # launch frontend + backend
+```
+
+- **Frontend:** http://localhost:3000
+- **API:** http://localhost:8000
+- **API docs:** http://localhost:8000/docs
+
+### Manual setup
+
+```bash
+./install.sh
+
+# Or step by step:
+source scripts/env.sh
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+# Node 20.18.1 is installed to .tools/nvm by install.sh
+cd frontend && npm install
+
+./start.sh
+```
+
+## Features
+
+- User registration & login (JWT auth)
+- Profile setup (interests, goals, garden type)
+- Daily task management with plant growth visualization
+- Streak tracking & milestone rewards
+- End-of-day reflection journal
+- Activity calendar & history
+- Admin panel for user data (`admin.html`, password: `gardenAdmin123`)
+
+## Tech Stack
+
+| Layer    | Stack                          |
+|----------|--------------------------------|
+| Frontend | HTML, CSS, Vanilla JavaScript  |
+| Backend  | FastAPI, SQLAlchemy            |
+| Database | SQLite (`garden_saga.db`)      |
+
+## Pages
+
+| Page | Description |
+|------|-------------|
+| `index.html` | Login & sign up |
+| `instruction.html` | Onboarding walkthrough |
+| `userinfo.html` | Profile setup |
+| `home.html` | Dashboard |
+| `dailygoals.html` | Tasks & plant growth |
+| `rewards.html` | Streaks, milestones, stats |
+| `reflection.html` | End-of-day journal |
+| `admin.html` | Admin user data view |
+
+## License
+
+Educational and personal use.

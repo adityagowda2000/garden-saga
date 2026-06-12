@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Saga - Rewards & Streaks</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="rewards-page">
+    <!-- Bunny Guide Component -->
+    <div class="bunny-guide">
+        <div class="bunny-image">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <ellipse cx="40" cy="50" rx="20" ry="22" fill="#FFE4F5"/>
+                <circle cx="40" cy="35" rx="16" fill="#FFE4F5"/>
+                <circle cx="35" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="45" cy="33" r="2.5" fill="#4B3C9D"/>
+                <circle cx="40" cy="37" r="2" fill="#FFABAB"/>
+                <ellipse cx="32" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="32" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <ellipse cx="48" cy="15" rx="6" ry="18" fill="#FFB5E8"/>
+                <ellipse cx="48" cy="15" rx="3" ry="14" fill="#FFC9DE"/>
+                <path d="M 40 40 Q 38 42 36 41" stroke="#4B3C9D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M 40 40 Q 42 42 44 41" stroke="#4B3C9D" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="speech-bubble">
+            <p id="bunny-text">Look at your amazing progress! Keep it up! 🎉</p>
+        </div>
+    </div>
+
+    <header class="game-header">
+        <div class="header-left">
+            <h2>Your Garden</h2>
+        </div>
+        <div class="header-right">
+            <button class="nav-btn" onclick="goToDaily()">Daily Goals</button>
+            <button class="nav-btn" id="open-calendar-btn" type="button">View Calendar</button>
+            <button class="nav-btn" onclick="location.href='home.html'">Home</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="rewards-container">
+            <!-- Streak Display -->
+            <div class="streak-card">
+                <h2>Current Streak</h2>
+                <div class="streak-display">
+                    <span class="flame-large">🔥</span>
+                    <div class="streak-info">
+                        <p class="streak-number" id="streak-number">0</p>
+                        <p class="streak-label">Days</p>
+                    </div>
+                </div>
+                <p class="streak-message" id="streak-message">Start your journey today!</p>
+            </div>
+
+            <!-- Milestones Section -->
+            <div class="milestones-section">
+                <h3>Milestones</h3>
+                <div class="milestones-grid" id="milestones-grid">
+                    <div class="milestone-card">
+                        <div class="milestone-icon">🌱</div>
+                        <p class="milestone-title">First Steps</p>
+                        <p class="milestone-goal">3 Day Streak</p>
+                        <div class="milestone-progress">
+                            <div class="milestone-bar"><div class="milestone-fill" style="width: 0%"></div></div>
+                            <span class="milestone-text">0/3</span>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <div class="milestone-icon">🌿</div>
+                        <p class="milestone-title">Growth Spurt</p>
+                        <p class="milestone-goal">7 Day Streak</p>
+                        <div class="milestone-progress">
+                            <div class="milestone-bar"><div class="milestone-fill" style="width: 0%"></div></div>
+                            <span class="milestone-text">0/7</span>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <div class="milestone-icon">🌳</div>
+                        <p class="milestone-title">Garden Master</p>
+                        <p class="milestone-goal">30 Day Streak</p>
+                        <div class="milestone-progress">
+                            <div class="milestone-bar"><div class="milestone-fill" style="width: 0%"></div></div>
+                            <span class="milestone-text">0/30</span>
+                        </div>
+                    </div>
+                    <div class="milestone-card">
+                        <div class="milestone-icon">🌸</div>
+                        <p class="milestone-title">Flower Power</p>
+                        <p class="milestone-goal">100 Day Streak</p>
+                        <div class="milestone-progress">
+                            <div class="milestone-bar"><div class="milestone-fill" style="width: 0%"></div></div>
+                            <span class="milestone-text">0/100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unlocked Items -->
+            <div class="unlocked-section">
+                <h3>Unlocked Plants & Decorations</h3>
+                <div class="unlocked-items" id="unlocked-items">
+                    <div class="unlocked-item unlocked">
+                        <div class="item-icon">🌺</div>
+                        <p>Pink Flower</p>
+                    </div>
+                    <div class="unlocked-item locked">
+                        <div class="item-icon">🌻</div>
+                        <p>Sunflower</p>
+                        <span class="unlock-requirement">7 day streak</span>
+                    </div>
+                    <div class="unlocked-item locked">
+                        <div class="item-icon">🌷</div>
+                        <p>Tulip Garden</p>
+                        <span class="unlock-requirement">14 day streak</span>
+                    </div>
+                    <div class="unlocked-item locked">
+                        <div class="item-icon">🦋</div>
+                        <p>Butterfly</p>
+                        <span class="unlock-requirement">30 day streak</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Garden Stats -->
+            <div class="stats-section">
+                <h3>Your Stats</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p class="stat-label">Total Plants Grown</p>
+                        <p class="stat-value" id="total-plants">1</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Tasks Completed</p>
+                        <p class="stat-value" id="total-tasks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Longest Streak</p>
+                        <p class="stat-value" id="longest-streak">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="stat-label">Garden Level</p>
+                        <p class="stat-value" id="garden-level">1</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Calendar Modal -->
+    <div id="calendar-modal" class="calendar-modal" style="display:none">
+        <div class="calendar-panel">
+            <div class="calendar-header">
+                <button onclick="closeCalendarModal()" class="nav-btn" id="close-calendar-btn" type="button">Close</button>
+                <h3>Activity Calendar</h3>
+            </div>
+            <div class="calendar-body">
+                <div class="calendar-left">
+                    <div id="calendar-grid" class="calendar-grid"></div>
+                </div>
+                <div class="calendar-right">
+                    <h4 id="selected-date-title">Select a date</h4>
+                    <div id="history-list" class="history-list">No date selected</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/garden.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

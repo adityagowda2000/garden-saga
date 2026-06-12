@@ -1,0 +1,16 @@
+{
+  "name": "garden-saga-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Garden Saga static frontend",
+  "engines": {
+    "node": "20.18.1",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "start": "serve -l tcp://0.0.0.0:3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
