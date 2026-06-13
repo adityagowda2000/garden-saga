@@ -1,11 +1,11 @@
 # Shared environment for install.ps1 and start.ps1 (Windows)
 $script:Root = Split-Path -Parent $PSScriptRoot
 $script:NodeVersion = (Get-Content (Join-Path $script:Root ".nvmrc") -Raw).Trim()
-$script:NodeDir = Join-Path $script:Root ".tools\node-v$($script:NodeVersion)"
+$script:NodeDir = Join-Path (Join-Path $script:Root ".tools") "node-v$($script:NodeVersion)"
 $script:VenvDir = Join-Path $script:Root ".venv"
-$script:VenvPython = Join-Path $script:VenvDir "Scripts\python.exe"
-$script:VenvPip = Join-Path $script:VenvDir "Scripts\pip.exe"
-$script:VenvUvicorn = Join-Path $script:VenvDir "Scripts\uvicorn.exe"
+$script:VenvPython = Join-Path (Join-Path $script:VenvDir "Scripts") "python.exe"
+$script:VenvPip = Join-Path (Join-Path $script:VenvDir "Scripts") "pip.exe"
+$script:VenvUvicorn = Join-Path (Join-Path $script:VenvDir "Scripts") "uvicorn.exe"
 
 function Get-NodeArch {
     if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { return "arm64" }

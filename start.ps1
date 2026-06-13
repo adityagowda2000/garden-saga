@@ -1,10 +1,11 @@
-# Garden Saga — Windows start
+# Garden Saga - Windows start
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
 . (Join-Path $PSScriptRoot "scripts\env.ps1")
 
-if (-not (Test-Path $script:VenvUvicorn) -or -not (Test-Path (Join-Path $script:Root "frontend\node_modules"))) {
+$frontendModules = Join-Path (Join-Path $script:Root "frontend") "node_modules"
+if (-not (Test-Path $script:VenvUvicorn) -or -not (Test-Path $frontendModules)) {
     Write-Host "Dependencies are not installed. Run install.ps1 first." -ForegroundColor Red
     exit 1
 }
@@ -35,7 +36,8 @@ try {
     Write-Host "Press Ctrl+C to stop."
     Write-Host ""
 
-    Push-Location (Join-Path $script:Root "frontend")
+    $frontendDir = Join-Path $script:Root "frontend"
+    Push-Location $frontendDir
     try {
         npm start
     } finally {

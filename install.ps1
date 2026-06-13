@@ -1,10 +1,10 @@
-# Garden Saga — Windows install
+# Garden Saga - Windows install
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
 . (Join-Path $PSScriptRoot "scripts\env.ps1")
 
-Write-Host "=== Garden Saga — Install (Windows) ===" -ForegroundColor Cyan
+Write-Host "=== Garden Saga - Install (Windows) ===" -ForegroundColor Cyan
 Write-Host "Project: $script:Root"
 Write-Host "Node version: $script:NodeVersion"
 Write-Host ""
@@ -50,7 +50,8 @@ if (-not (Test-Path $nodeExe)) {
     if (Test-Path $script:NodeDir) { Remove-Item -Recurse -Force $script:NodeDir }
     Rename-Item -Path $extractDir -NewName (Split-Path $script:NodeDir -Leaf)
 } else {
-    Write-Host "Node.js $($script:NodeVersion) already installed at .tools\node-v$($script:NodeVersion)"
+    $nodeLabel = Join-Path ".tools" "node-v$($script:NodeVersion)"
+    Write-Host "Node.js $($script:NodeVersion) already installed at $nodeLabel"
 }
 
 Enable-ProjectNode
@@ -59,8 +60,9 @@ Write-Host "npm:  $(npm -v)"
 Write-Host ""
 
 # --- Frontend npm packages ---
+$frontendDir = Join-Path $script:Root "frontend"
 Write-Host "Installing frontend dependencies..."
-Push-Location (Join-Path $script:Root "frontend")
+Push-Location $frontendDir
 try {
     npm install
 } finally {
@@ -70,4 +72,4 @@ Write-Host "Frontend dependencies installed."
 Write-Host ""
 
 Write-Host "=== Install complete ===" -ForegroundColor Green
-Write-Host "Run start.ps1 or double-click start.bat to launch the app."
+Write-Host 'Run start.ps1 or double-click start.bat to launch the app.'
