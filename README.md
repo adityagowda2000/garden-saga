@@ -80,6 +80,8 @@ cd frontend && npm install
 | Backend  | FastAPI, SQLAlchemy            |
 | Database | SQLite (`garden_saga.db`)      |
 
+See **[docs/DATABASE.md](docs/DATABASE.md)** for ER diagram, table definitions, and how to inspect the database for DBMS project reports.
+
 ## Pages
 
 | Page | Description |
