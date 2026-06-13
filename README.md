@@ -6,8 +6,8 @@ A habit-building web app where users grow a virtual garden by completing daily t
 
 ```
 GARDEN SAGA/
-├── install.sh            # Install Python venv, Node 20.18.1, npm packages
-├── start.sh              # Start frontend + backend (uses install.sh output)
+├── install.sh / install.ps1 / install.bat   # Install dependencies
+├── start.sh / start.ps1 / start.bat         # Start frontend + backend
 ├── .nvmrc                # Pinned Node version (20.18.1)
 ├── scripts/env.sh        # Shared venv + Node activation
 ├── requirements.txt      # Python backend dependencies
@@ -25,10 +25,24 @@ GARDEN SAGA/
 
 ## Quick Start
 
+**macOS / Linux**
+
 ```bash
 ./install.sh   # once: Python venv, Node 20.18.1, npm packages
 ./start.sh     # launch frontend + backend
 ```
+
+**Windows**
+
+```powershell
+# In PowerShell (or double-click the .bat files)
+.\install.ps1   # once
+.\start.ps1     # launch frontend + backend
+```
+
+Or double-click `install.bat`, then `start.bat`.
+
+Requires [Python 3.9+](https://www.python.org/downloads/) (check "Add Python to PATH" during install).
 
 - **Frontend:** http://localhost:3000
 - **API:** http://localhost:8000
