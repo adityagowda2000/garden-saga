@@ -25,7 +25,6 @@ def validate_birthdate(
     min_age: int = 13,
     max_age: int = 120
 ) -> None:
-
     born = date.fromisoformat(birthdate_str)
 
     if born > date.today():
@@ -44,10 +43,11 @@ def calculate_plant_progress(
     total_tasks: int
 ):
     if total_tasks <= 0:
-        return 0, 0
+        return 0.0, 0
 
     progress = completed_tasks / total_tasks
+    progress = max(0.0, min(1.0, progress))
 
-    growth_stage = min(5, int(progress * 5))
+    growth_stage = min(4, int(progress * 5))
 
     return round(progress, 2), growth_stage
